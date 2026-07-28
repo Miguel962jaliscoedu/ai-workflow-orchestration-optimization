@@ -1,0 +1,20 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.iml
+
+# Archivos temporales y locales
+*.tmp
+*.temp
+*.log
+.env
+.env.*
+
+# Resultados locales de evaluación
+coverage/
+reports/

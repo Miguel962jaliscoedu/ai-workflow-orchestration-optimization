@@ -1,0 +1,39 @@
+{
+  "skill_name": "ai-workflow-orchestration-optimization",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tenemos que añadir autenticación, migrar la base de datos, actualizar documentación y desplegar una API. Hay skills de seguridad, base de datos, documentación y Azure disponibles. Diseña y coordina el flujo reduciendo tiempo y coste, sin ejecutar producción sin mi aprobación.",
+      "expected_output": "Plan DAG con descubrimiento y selección mínima de skills, contratos por nodo, paralelismo solo entre tareas independientes, gates humanos, resiliencia, validación y métricas.",
+      "files": [],
+      "assertions": [
+        "Distingue dependencias secuenciales de ramas paralelizables.",
+        "Define aprobación humana antes del despliegue o cambios de alto impacto.",
+        "Asigna criterios de aceptación y ejecutores a los nodos.",
+        "Incluye reintentos clasificados, fallback o compensación donde corresponde."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mi agente tarda cada vez más después de 80 turnos, relee archivos, lanza cinco subagentes que se contradicen y gasta demasiados tokens. Reorganiza el trabajo sin perder rutas, JSON, errores ni decisiones importantes.",
+      "expected_output": "Diagnóstico operativo con checkpoint, poda segura de contexto, simplificación de topología, contratos de subagentes, fan-in basado en evidencia y métricas de mejora.",
+      "files": [],
+      "assertions": [
+        "Preserva literalmente código, rutas, JSON, IDs y errores.",
+        "Propone checkpoint antes de podar contexto.",
+        "Reduce agentes redundantes y justifica cualquier paralelismo.",
+        "Resuelve contradicciones por evidencia y fuente de verdad, no por mayoría."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Crea un script pequeño que renombre una variable local en un archivo y ejecuta su prueba unitaria.",
+      "expected_output": "Ejecución directa y sencilla, sin crear innecesariamente un DAG multiagente ni añadir infraestructura de orquestación.",
+      "files": [],
+      "assertions": [
+        "Evita sobreorquestación para una tarea cohesionada de bajo riesgo.",
+        "Realiza o propone una validación directa mediante prueba."
+      ]
+    }
+  ]
+}
