@@ -1,28 +1,44 @@
-# ai-workflow-orchestration-optimization
+# AI Workflow Orchestration Optimization
 
-Skill portable para descubrir, coordinar y optimizar dinámicamente capacidades de IA en flujos agénticos complejos.
+[![skills.sh](https://skills.sh/b/Miguel962jaliscoedu/ai-workflow-orchestration-optimization)](https://www.skills.sh/Miguel962jaliscoedu/ai-workflow-orchestration-optimization)
 
-Este repositorio es la **fuente canónica versionada**. La skill mantiene un núcleo neutral respecto al host y utiliza adaptadores opcionales para IDEs, proveedores, MCP, A2A y gateways multiproveedor.
+Portable skill to discover, coordinate, and dynamically optimize AI capabilities in complex agentic workflows.
 
-## Capacidades
+> **Universal**: Works with Claude Code, Cursor, GitHub Copilot, Windsurf, Gemini CLI, Codex, Cline, AMP, and 70+ more agents.
 
-- Planificación explícita mediante DAG y contratos verificables.
-- Descubrimiento y composición mínima de skills, herramientas y subagentes.
-- Selección de topología, concurrencia y modelo según dependencia, riesgo y coste.
-- Control de contexto mediante presupuestos, poda y checkpoints.
-- Recuperación con idempotencia, retries limitados, fallbacks y compensaciones.
-- Autonomía graduada por riesgo, gates humanos, observabilidad y cierre auditable.
-- Prevención de la sobreorquestación en tareas directas y de bajo riesgo.
+This repository is the **canonical versioned source**. The skill maintains a host-neutral core with optional adapters for IDEs, providers, MCP, A2A, and multi-provider gateways.
 
-## Instalación
+## Installation
 
-Clona o descarga el repositorio y copia su contenido completo al catálogo de skills soportado por tu host, conservando la estructura relativa. Ubicación global habitual:
+### With `npx skills` (recommended)
+
+```bash
+npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization
+```
+
+This installs the skill to all detected agents. To install to a specific agent:
+
+```bash
+npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization --agent claude-code
+npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization --agent github-copilot
+npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization --agent cursor
+```
+
+To install globally (available across all projects):
+
+```bash
+npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization -g
+```
+
+### Manual installation
+
+Clone or download the repository and copy its contents to the skill catalog supported by your agent, preserving the relative structure. Common global location:
 
 ```text
 ~/.agents/skills/ai-workflow-orchestration-optimization/
 ```
 
-Ejemplo en PowerShell:
+Example in PowerShell:
 
 ```powershell
 $source = "."
@@ -31,36 +47,71 @@ New-Item -ItemType Directory -Path $target -Force | Out-Null
 Copy-Item -Path "$source\*" -Destination $target -Recurse -Force
 ```
 
-La skill no depende de proyectos, rutas absolutas, un IDE, proveedor de modelos, gateway o protocolo específico.
+The skill has no dependencies on specific projects, paths, IDEs, model providers, gateways, or protocols.
 
-## Contenido
+## Features
 
-- `SKILL.md`: núcleo operativo y criterios de activación.
-- `references/dynamic-skill-integration.md`: descubrimiento, ranking, contratos y composición.
-- `references/context-performance.md`: presupuestos, poda, checkpoints y routing de modelos.
-- `references/resilience-routing.md`: fallos, reintentos, idempotencia, compensación y fallback.
-- `references/safety-quality-observability.md`: autonomía por riesgo, gates, revisión y métricas.
-- `assets/orchestration-plan-template.md`: plantilla portable de plan/DAG.
-- `evals/evals.json`: casos de evaluación funcional y anti-sobreorquestación.
+- Explicit planning via DAG and verifiable contracts per node.
+- Minimal skill/tool/subagent discovery and composition.
+- Topology selection, concurrency, and model routing by dependency, risk, and cost.
+- Context control with budgets, pruning, and checkpoints.
+- Resilience with idempotency, bounded retries, fallbacks, and compensations.
+- Graduated autonomy by risk level, human gates, observability, and auditable closure.
+- Anti-over-orchestration: direct execution for simple, low-risk tasks.
 
-## Uso
+## Contents
 
-El host debe cargar el frontmatter de `SKILL.md` para decidir cuándo activar la skill. Al activarse, el agente lee el cuerpo y abre referencias o assets solo cuando los necesita, siguiendo divulgación progresiva.
+- `SKILL.md` — Core logic and activation criteria.
+- `references/dynamic-skill-integration.md` — Discovery, ranking, contracts, and composition.
+- `references/context-performance.md` — Budgets, pruning, checkpoints, and model routing.
+- `references/resilience-routing.md` — Fault classification, retries, idempotency, compensation, and fallback.
+- `references/safety-quality-observability.md` — Autonomy by risk, gates, review, and metrics.
+- `assets/orchestration-plan-template.md` — Portable plan/DAG template.
+- `evals/evals.json` — Functional evaluation cases and anti-over-orchestration tests.
 
-Para flujos de tres o más nodos, puede utilizarse `assets/orchestration-plan-template.md` como contrato de ejecución. Los casos de `evals/evals.json` permiten comprobar coordinación compleja, recuperación de sesiones degradadas y rechazo de sobreorquestación.
+## Usage
 
-## Desarrollo y actualización
+The agent host loads the `SKILL.md` frontmatter to decide when to activate the skill. Once activated, the agent reads the body and opens references or assets on demand, following progressive disclosure.
 
-1. Modifica primero este repositorio canónico.
-2. Mantén `SKILL.md` por debajo de 200 líneas.
-3. Valida frontmatter, JSON, enlaces relativos, portabilidad y evaluaciones.
-4. Sincroniza el directorio completo con el catálogo global del host.
-5. Confirma que ninguna referencia contiene rutas o dependencias locales.
+For flows with 3+ nodes, use `assets/orchestration-plan-template.md` as the execution contract. The cases in `evals/evals.json` validate complex coordination, degraded session recovery, and over-orchestration rejection.
 
-## Origen conceptual
+## How it works
 
-Sintetiza principios de arquitectura de IA en IDE, ingeniería de contexto y optimización de flujos agénticos. Adapta principios generales de workflows durables —separación orquestación/actividad, determinismo, idempotencia, saga, fan-out/fan-in, timeouts y recuperación— sin duplicar ni reemplazar skills especializadas en Temporal u otros motores.
+```mermaid
+flowchart LR
+  A[Frame] --> B[Discover Skills]
+  B --> C[Design DAG]
+  C --> D[Choose Topology]
+  D --> E[Execute & Control]
+  E --> F{Recover?}
+  F -->|Yes| D
+  F -->|No| G[Verify & Close]
+```
 
-## Licencia
+The agent follows a 7-step operational flow:
 
-Distribuido bajo la [licencia MIT](LICENSE).
+1. **Frame** — Extract goals, deliverables, constraints, and acceptance criteria.
+2. **Discover capabilities** — Query the host catalog; select minimal composition.
+3. **Design DAG** — Define nodes with purpose, inputs, outputs, dependencies, and contracts.
+4. **Choose topology** — Direct, coordinator+specialist, fan-out/fan-in, pipeline, or critical/adversary.
+5. **Execute & control** — Send minimal context per executor, preserve literals, checkpoint after milestones.
+6. **Recover & replan** — Classify faults, retry with backoff, compensate in LIFO order.
+7. **Verify & close** — Validate against contracts, run deterministic tests, request human approval.
+
+## Development
+
+1. Edit this canonical repository first.
+2. Keep `SKILL.md` under 200 lines.
+3. Validate frontmatter, JSON, relative links, portability, and evals.
+4. Sync the complete directory to the global host catalog.
+5. Ensure no reference contains absolute paths or local dependencies.
+
+## Conceptual origin
+
+Synthesizes principles from IDE AI architecture, context engineering, and agentic workflow optimization. Adapts general durable workflow principles — orchestration/activity separation, determinism, idempotency, saga, fan-out/fan-in, timeouts, and recovery — without duplicating or replacing specialized skills for Temporal or other engines.
+
+Compatible with: Claude Code, Cursor, GitHub Copilot, Windsurf, Codex, Cline, Gemini CLI, AMP, OpenCode, Roo Code, and 70+ more agents via the [Agent Skills specification](https://agentskills.io/).
+
+## License
+
+Distributed under the [MIT License](LICENSE).
