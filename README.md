@@ -13,21 +13,21 @@ This repository is the **canonical versioned source**. The skill maintains a hos
 ### With `npx skills` (recommended)
 
 ```bash
-npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization
+npx skills add https://github.com/Miguel962jaliscoedu/ai-workflow-orchestration-optimization --skill ai-workflow-orchestration-optimization
 ```
 
 This installs the skill to all detected agents. To install to a specific agent:
 
 ```bash
-npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization --agent claude-code
-npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization --agent github-copilot
-npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization --agent cursor
+npx skills add https://github.com/Miguel962jaliscoedu/ai-workflow-orchestration-optimization --skill ai-workflow-orchestration-optimization --agent claude-code
+npx skills add https://github.com/Miguel962jaliscoedu/ai-workflow-orchestration-optimization --skill ai-workflow-orchestration-optimization --agent github-copilot
+npx skills add https://github.com/Miguel962jaliscoedu/ai-workflow-orchestration-optimization --skill ai-workflow-orchestration-optimization --agent cursor
 ```
 
 To install globally (available across all projects):
 
 ```bash
-npx skills add Miguel962jaliscoedu/ai-workflow-orchestration-optimization -g
+npx skills add https://github.com/Miguel962jaliscoedu/ai-workflow-orchestration-optimization --skill ai-workflow-orchestration-optimization -g
 ```
 
 ### Manual installation
